@@ -1,3 +1,4 @@
+import { BillingSummary } from "@/features/billing/BillingSummary";
 import { SubscriptionSummary } from "@/features/subscriptions/SubscriptionSummary";
 import { UsageSummary } from "@/features/usage/UsageSummary";
 
@@ -12,6 +13,7 @@ export default function DashboardPage() {
           planName="Home Internet 100"
           expiresOn="2027-01-31"
         />
+        <BillingSummary amountDueCents={4580} dueOn="2027-01-15" />
       </div>
     </section>
   );
