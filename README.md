@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+See the [architecture guide](docs/architecture.md) for module boundaries and [ADR 0001](docs/adr/0001-feature-based-architecture.md) for the reasoning behind them.
+
 ## Getting Started
 
 First, run the development server:
