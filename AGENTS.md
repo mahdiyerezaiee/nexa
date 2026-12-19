@@ -36,3 +36,13 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Nexa development guidelines
+
+Read [the architecture guide](docs/architecture.md) and the relevant [decision records](docs/adr/) before changing a feature. Compose features in routes. Keep feature internals private and shared modules independent of customer-specific rules.
+
+Use strict TypeScript and existing components. Keep client entry points small and keep credentials and customer authorization on the server. Use synthetic subscriber data in examples and tests.
+
+Reuse installed dependencies where practical. Explain any new dependency in the change summary. Add regression coverage when behavior changes and a suitable test setup exists.
+
+For application changes, run the local TypeScript checker with npx --no-install tsc --noEmit and lint with npm run lint. Report the checks performed, their results and any remaining gaps. Update the architecture guide or an ADR when an architectural decision changes.
