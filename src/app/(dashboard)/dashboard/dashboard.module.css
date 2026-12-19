@@ -21,7 +21,8 @@
 .panel {
   min-width: 0;
   padding: clamp(1rem, 2vw, 1.6rem);
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  backdrop-filter: blur(14px);
   border: 1px solid color-mix(in srgb, var(--surface) 78%, var(--chart-purple));
   border-radius: 1.15rem;
 }
