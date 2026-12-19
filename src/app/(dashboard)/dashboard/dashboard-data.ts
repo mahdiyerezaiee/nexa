@@ -27,3 +27,6 @@ export const demoDashboard = {
     dueOn: "2027-01-15",
   },
 } satisfies DashboardData;
+
+// Illustrative daily readings for the demo account, in GB.
+export const dailyUsage = [8, 12, 9, 15, 11, 14, 13];

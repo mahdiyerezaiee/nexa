@@ -52,3 +52,11 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), sans-serif;
 }
+ .background-dashbaord {
+    background: linear-gradient(
+    120deg,
+    light-dark(#dbeafe, #172c51),
+    light-dark(#e9dfff, #30204c) 58%,
+    var(--background)
+  );
+ }
