@@ -15,9 +15,9 @@ export function UsageSummary({ usedGB, totalGB }: UsageSummaryProps) {
       <h2 className="text-xl font-semibold">Internet usage</h2>
 
       <p>
-        <span className="text-2xl font-semibold">{usedGB} GB</span>
-        {" used of "}
-        {totalGB} GB
+        <span className="text-4xl font-semibold tracking-tight">{remainingGB} GB</span>
+        {" remaining"}
+
       </p>
 
       {totalGB > 0 ? (
@@ -34,7 +34,7 @@ export function UsageSummary({ usedGB, totalGB }: UsageSummaryProps) {
         <p className="text-sm">No data allowance</p>
       )}
 
-      <p className="text-sm">{remainingGB} GB remaining</p>
+      <p className="text-sm">{usedGB} GB used of {totalGB} GB</p>
     </section>
   );
 }
