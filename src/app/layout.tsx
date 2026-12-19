@@ -21,8 +21,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const theme = localStorage.getItem("nexa-theme");
+              if (theme === "light" || theme === "dark") {
+                document.documentElement.dataset.theme = theme;
+              }
+            } catch { /* Use the system theme if storage is unavailable. */ }`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

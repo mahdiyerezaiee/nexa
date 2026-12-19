@@ -1,9 +1,12 @@
 import { Button } from "@/shared/ui/Button";
 
+import { ThemeSelector } from "@/shared/ui/ThemeSelector";
+
 export default function DesignSystemPage() {
   return (
     <main className="mx-auto max-w-2xl space-y-8 px-6 py-16">
       <h1 className="text-4xl font-semibold tracking-tight">Nexa design system</h1>
+      <ThemeSelector />
       <section className="space-y-4 rounded-xl border border-border bg-surface p-6">
         <h2 className="text-xl font-semibold">Buttons</h2>
         <div className="flex flex-wrap gap-4">
