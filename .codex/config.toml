@@ -1,0 +1,2 @@
+# Nexa: allow up to 64 KiB for project instructions across nested AGENTS.md files.
+project_doc_max_bytes = 65536
