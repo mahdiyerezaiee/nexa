@@ -12,7 +12,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     color-scheme: dark;
     --background: #111321;
     --foreground: #f1f2fa;
@@ -22,6 +22,17 @@
     --on-primary: #18153d;
     --accent: #cfadff;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111321;
+  --foreground: #f1f2fa;
+  --surface: #1b1e31;
+  --border: #434862;
+  --primary: #b6b2ff;
+  --on-primary: #18153d;
+  --accent: #cfadff;
 }
 
 @theme inline {
