@@ -9,6 +9,7 @@ export function UsageSummary({ usedGB, totalGB }: UsageSummaryProps) {
 
  return (
     <section
+      id="usage"
       aria-label="Internet usage"
       className="space-y-4 rounded-xl border border-border bg-surface p-6"
     >
