@@ -20,6 +20,7 @@ export function BillingSummary({
 }: BillingSummaryProps) {
   return (
     <section
+      id="billing"
       aria-label="Billing"
       className="space-y-4 rounded-xl border border-border bg-surface p-6"
     >

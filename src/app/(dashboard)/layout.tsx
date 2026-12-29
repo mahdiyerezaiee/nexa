@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { DashboardSidebar } from "./_components/DashboardSidebar";
 import type { ReactNode } from "react";
 import { ThemeSelector } from "@/shared/ui/ThemeSelector";
 
@@ -9,23 +9,7 @@ export default function DashboardLayout({
 }) {
   return (
     <div className=" background-dashbaord  text-foreground md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
-      <aside className="  p-4  md:border-b-0 md:p-6">
-        <Link
-          href="/dashboard"
-          className="text-xl font-semibold tracking-tight"
-        >
-          Nexa
-        </Link>
-
-        <nav aria-label="Subscriber navigation" className="mt-4 md:mt-8">
-          <Link
-            href="/dashboard"
-            className="inline-flex rounded-lg px-3 py-2 font-medium text-primary hover:bg-background focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            Dashboard
-          </Link>
-        </nav>
-      </aside>
+      <DashboardSidebar />
 
       <div className="min-w-0">
         <header className="flex flex-wrap items-center justify-between gap-3  px-4 py-3 md:px-8">

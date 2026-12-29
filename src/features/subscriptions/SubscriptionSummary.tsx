@@ -16,6 +16,7 @@ export function SubscriptionSummary({
 
   return (
     <section
+      id="plan"
       aria-label="Current plan"
       className="space-y-4 rounded-xl border border-border bg-surface p-6"
     >
