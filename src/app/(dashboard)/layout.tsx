@@ -8,7 +8,7 @@ export default function DashboardLayout({
   children: ReactNode;
 }) {
   return (
-    <div className=" background-dashbaord  text-foreground md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+    <div className=" background-dashbaord sm:h-dvh text-foreground md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
       <DashboardSidebar />
 
       <div className="min-w-0">
@@ -17,7 +17,7 @@ export default function DashboardLayout({
           <ThemeSelector />
         </header>
 
-        <main className="mx-auto w-full max-w-6xl px-4 py-6 md:px-0 md:py-0">
+        <main className="mx-auto w-full  px-4 py-6 md:px-0 md:py-0">
           {children}
         </main>
       </div>

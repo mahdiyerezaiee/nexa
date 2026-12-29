@@ -4,7 +4,7 @@
   color-scheme: light;
   --background: #f7f8fc;
   --foreground: #191c30;
-  --surface: #ffffff;
+  --surface: #fbfcffb2;
   --border: #d7dbea;
   --primary: #4338ca;
   --on-primary: #ffffff;
@@ -16,7 +16,7 @@
     color-scheme: dark;
     --background: #111321;
     --foreground: #f1f2fa;
-    --surface: #1b1e31;
+    --surface: #1b1e314f;
     --border: #434862;
     --primary: #b6b2ff;
     --on-primary: #18153d;
@@ -28,7 +28,7 @@
   color-scheme: dark;
   --background: #111321;
   --foreground: #f1f2fa;
-  --surface: #1b1e31;
+  --surface: #1b1e315b;
   --border: #434862;
   --primary: #b6b2ff;
   --on-primary: #18153d;
