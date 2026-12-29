@@ -1,6 +1,6 @@
 import { DashboardSidebar } from "./_components/DashboardSidebar";
 import type { ReactNode } from "react";
-import { ThemeSelector } from "@/shared/ui/ThemeSelector";
+import { ThemeSelector } from "@/components/ui/ThemeSelector";
 
 export default function DashboardLayout({
   children,

@@ -1,6 +1,6 @@
-import { Button } from "@/shared/ui/Button";
+import { Button } from "@/components/ui/Button";
 
-import { ThemeSelector } from "@/shared/ui/ThemeSelector";
+import { ThemeSelector } from "@/components/ui/ThemeSelector";
 
 export default function DesignSystemPage() {
   return (
