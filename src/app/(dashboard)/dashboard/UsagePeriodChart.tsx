@@ -1,23 +1,41 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { summarizeUsage } from "@/features/usage/summarize-usage";
+import { compareUsagePeriods } from "@/features/usage/compare-usage-periods";
+import { createLocalStorageStore } from "@/stores/createLocalStorageStore";
+
+type Period = 2 | 3 | 5 | 7;
+
+function useExternalStore(store: Pick<typeof periodStore, "subscribe" | "getSnapshot">
+) {
+  return useSyncExternalStore(store.subscribe, store.getSnapshot, () => 7);
+}
+
+function isPeriod(value: unknown): value is Period {
+  return value === 2 || value === 3 || value === 5 || value === 7;
+}
+
+const periodStore = createLocalStorageStore<Period>({
+  key: "nexa-usage-date",
+  initialValue: 7,
+  isValid: isPeriod,
+});
 
 export function UsagePeriodChart({
   dailyUsage,
 }: {
   dailyUsage: readonly number[];
 }) {
-  const [days, setDays] = useState(7);
-  const readings = dailyUsage.slice(-days);
+  const days = useExternalStore(periodStore) ;
+
+  const readings = dailyUsage.slice(-Number(days));
   const offset = dailyUsage.length - readings.length;
   const { totalGB, averageGB, peakDay } = summarizeUsage({ readings });
-
-  useEffect(() => {
-    const savedDate = window.localStorage.getItem("nexa-usage-date");
-    if(savedDate === "3" || savedDate === "7")
-    setDays( Number(savedDate));
-  }, []);
+  const difference = compareUsagePeriods({
+    readings: dailyUsage,
+    days: Number(days),
+  });
 
   return (
     <>
@@ -25,12 +43,14 @@ export function UsagePeriodChart({
         Period
         <select
           className="rounded border border-border bg-surface p-1"
-          value={days}
+          value={Number(days)}
           onChange={(event) => {
-            setDays(Number(event.target.value));
-            window.localStorage.setItem("nexa-usage-date", event.target.value);
+            const value = Number(event.target.value);
+            if (isPeriod(value)) periodStore.setValue(value);
           }}>
+          <option value={2}>Last 2 days</option>
           <option value={3}>Last 3 days</option>
+          <option value={5}>Last 5 days</option>
           <option value={7}>Last 7 days</option>
         </select>
       </label>
@@ -58,6 +78,7 @@ export function UsagePeriodChart({
           </li>
         ))}
       </ol>
+
       {peakDay ? (
         <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-4 text-sm">
           <div>
@@ -78,6 +99,28 @@ export function UsagePeriodChart({
               Jan {offset + peakDay.day} · {peakDay.usageGB} GB
             </dd>
           </div>
+
+          {difference !== null ? (
+            <div>
+              {" "}
+              <dt className="text-[var(--muted)]">
+                Compared with the previous {Number(days)} days{" "}
+              </dt>
+              {difference < 0 ? (
+                <dd className="mt-[.2rem] text-base leading-[inherit] font-semibold">
+                  {Math.abs(difference)} GB less
+                </dd>
+              ) : difference === 0 ? (
+                <dd className="mt-[.2rem] text-base leading-[inherit] font-semibold">
+                  No Change
+                </dd>
+              ) : (
+                <dd className="mt-[.2rem] text-base leading-[inherit] font-semibold">
+                  {difference} GB more
+                </dd>
+              )}{" "}
+            </div>
+          ) : null}
         </dl>
       ) : (
         <p className="mt-4 text-sm">No usage readings for this period.</p>
